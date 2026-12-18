@@ -7,6 +7,22 @@
     <language>en</language>
     
     <item>
+  <title>Excalidraw</title>
+  <link>https://brookemahoney.com/recommended-reading/excalidraw</link>
+  <description>&lt;span class="field field--name-title field--type-string field--label-hidden"&gt;Excalidraw&lt;/span&gt;
+
+      &lt;div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__items"&gt;
+              &lt;div class="field__item"&gt;&lt;p&gt;Excalidraw is an open-source in-browser visual sketch editor.&lt;br&gt;&lt;br&gt;App: &lt;a href="https://excalidraw.com/"&gt;https://excalidraw.com/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Docs: &lt;a href="https://plus.excalidraw.com/docs/sdk"&gt;https://plus.excalidraw.com/docs/sdk&lt;/a&gt;&amp;nbsp;&lt;/p&gt;&lt;h2&gt;Keyboard shortcuts I use:&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Switch to &lt;strong&gt;dark/light mode&lt;/strong&gt;: option/alt + shift + d&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+          &lt;/div&gt;
+  &lt;span class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span&gt;brooke&lt;/span&gt;&lt;/span&gt;
+&lt;span class="field field--name-created field--type-created field--label-hidden"&gt;&lt;time datetime="2026-12-18T08:19:08-08:00" title="Friday, 18 December 2026 - 08:19" class="datetime"&gt;Fri, 18 Dec 2026 - 08:19&lt;/time&gt;
+&lt;/span&gt;
+</description>
+  <pubDate>Fri, 18 Dec 2026 16:19:08 +0000</pubDate>
+    <dc:creator>brooke</dc:creator>
+    <guid isPermaLink="false">190 at https://brookemahoney.com</guid>
+    </item>
+<item>
   <title>Checklists for Complex Work, Pilot versus Developer</title>
   <link>https://brookemahoney.com/blog/checklists-complex-work-pilot-versus-developer</link>
   <description>&lt;span class="field field--name-title field--type-string field--label-hidden"&gt;Checklists for Complex Work, Pilot versus Developer&lt;/span&gt;
@@ -199,76 +215,6 @@
   <pubDate>Mon, 02 Nov 2026 19:59:42 +0000</pubDate>
     <dc:creator>brooke</dc:creator>
     <guid isPermaLink="false">180 at https://brookemahoney.com</guid>
-    </item>
-<item>
-  <title>Contrib Drupal Module Development</title>
-  <link>https://brookemahoney.com/blog/contrib-drupal-module-development</link>
-  <description>&lt;span class="field field--name-title field--type-string field--label-hidden"&gt;Contrib Drupal Module Development&lt;/span&gt;
-
-      &lt;div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__items"&gt;
-              &lt;div class="field__item"&gt;&lt;p&gt;One way to set up local Development for a contrib module using e0ipso's AI suite. See &lt;a href="https://www.youtube.com/watch?v=q0R9e7KhBsg"&gt;Agentic Coding Harness for Drupal&amp;nbsp;&lt;/a&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;opt out of T3 telemetry by adding the following to &lt;code&gt;~/.ddev/.env&lt;/code&gt;&lt;ul&gt;&lt;li&gt;&lt;code&gt;T3CODE_TELEMETRY_ENABLED=false&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li&gt;Install &lt;a href="https://github.com/e0ipso/self-review"&gt;https://github.com/e0ipso/self-review&lt;/a&gt;&lt;/li&gt;&lt;li&gt;Then:&lt;/li&gt;&lt;/ul&gt;&lt;pre&gt;&lt;code class="language-plaintext"&gt;BDEV_CURRENT_SITE="config_suite"
-cd ~/Sites
-git clone git@git.drupal.org:project/$BDEV_CURRENT_SITE.git
-cd $BDEV_CURRENT_SITE
-cp ~/projects/.gitignore-ddev .gitignore
-ddev config --project-type=drupal11 --docroot=web
-orb
-ddev add-on get ddev/ddev-drupal-contrib
-ddev add-on get hanoii/ddev-drupal-contrib-extras
-ddev start
-ddev poser
-
-ddev symlink-project
-ddev config --update
-ddev restart
-ddev drush si -y
-ddev drush en $BDEV_CURRENT_SITE -y
-open $(ddev drush uli)
-ddev exec "cd web/core &amp;amp;&amp;amp; yarn install"
-
-# Temporary workaround on Mac because e0ipso's plugin only works for Linux for importing local OpenCode config
-mkdir -p $HOME/Sites/$BDEV_CURRENT_SITE/.ddev/homeadditions/.local/share
-ln -s $HOME/.local/share/opencode $HOME/Sites/$BDEV_CURRENT_SITE/.ddev/homeadditions/.local/share/opencode
-
-ddev add-on get e0ipso/ddev-playwright-cli
-ddev add-on get e0ipso/ddev-assistant-opencode
-ddev add-on get e0ipso/ddev-assistant-t3
-ddev restart
-
-# Allows running playwright-cli from inside the container
-#   without having to use the --config option
-# Symlinks .claude playwright skills to .agents folder for other harnesses. 
-ddev ssh
-
-rm .playwright/cli.config.json
-ln -s "$(pwd)/.ddev/playwright-cli/cli.config.json" .playwright/cli.config.json
-mkdir -p .agents/skills
-ln -s "$(pwd)/.claude/skills/playwright-cli" .agents/skills/playwright-cli
-exit
-
-npx kenkeep init --harnesses opencode
-npx kenkeep doctor
-npx kenkeep pack import e0ipso/kenkeep-pack-drupal
-npx strikethroo init --harnesses opencode
-npx skills add e0ipso/strikethroo
-&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Strikethroo workflow: &lt;a href="https://strikethroo.canpicasoft.com/workflow.html"&gt;https://strikethroo.canpicasoft.com/workflow.html&lt;/a&gt; Kenkeep docs: &lt;a href="https://kenkeep.canpicasoft.com/"&gt;https://kenkeep.canpicasoft.com/&lt;/a&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;code&gt;ddev t3 start&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;npx strikethroo serve&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;/st-create-plan display a welcome message to new users&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;/st-refine-plan 1, see review.xml&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;/st-execute-blueprint 1&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;/st-code-review 1, line 95 in example.module has a typo: "piece" should be "peace"&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
-          &lt;/div&gt;
-  &lt;span class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span&gt;brooke&lt;/span&gt;&lt;/span&gt;
-&lt;span class="field field--name-created field--type-created field--label-hidden"&gt;&lt;time datetime="2026-11-02T11:58:32-08:00" title="Monday, 2 November 2026 - 11:58" class="datetime"&gt;Mon, 2 Nov 2026 - 11:58&lt;/time&gt;
-&lt;/span&gt;
-
-  &lt;div class="field field--name-field-tags field--type-entity-reference field--label-above"&gt;
-    &lt;div class="field__label"&gt;Tags&lt;/div&gt;
-          &lt;div class="field__items"&gt;
-              &lt;div class="field__item"&gt;&lt;a href="https://brookemahoney.com/tags/ai" hreflang="en"&gt;AI&lt;/a&gt;&lt;/div&gt;
-          &lt;div class="field__item"&gt;&lt;a href="https://brookemahoney.com/tags/drupal" hreflang="en"&gt;Drupal&lt;/a&gt;&lt;/div&gt;
-          &lt;div class="field__item"&gt;&lt;a href="https://brookemahoney.com/tags/ddev" hreflang="en"&gt;DDEV&lt;/a&gt;&lt;/div&gt;
-              &lt;/div&gt;
-      &lt;/div&gt;
-</description>
-  <pubDate>Mon, 02 Nov 2026 19:58:32 +0000</pubDate>
-    <dc:creator>brooke</dc:creator>
-    <guid isPermaLink="false">179 at https://brookemahoney.com</guid>
     </item>
 
   </channel>
