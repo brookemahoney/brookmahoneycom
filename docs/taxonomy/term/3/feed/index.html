@@ -7,6 +7,51 @@
     <language>en</language>
     
     <item>
+  <title>SSH ProxyJump to DDEV containers over LAN for T3 Code Swarms</title>
+  <link>https://brookemahoney.com/blog/ssh-proxyjump-ddev-containers-over-lan-t3-code-swarms</link>
+  <description>&lt;span class="field field--name-title field--type-string field--label-hidden"&gt;SSH ProxyJump to DDEV containers over LAN for T3 Code Swarms&lt;/span&gt;
+
+      &lt;div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__items"&gt;
+              &lt;div class="field__item"&gt;&lt;meta charset="utf-8"&gt;&lt;p&gt;I have old computers. I want to run &lt;a href="https://ddev.com/"&gt;DDEV&lt;/a&gt; on them with &lt;a href="https://t3.codes/"&gt;T3 Code&lt;/a&gt; running inside each instance. I want to be able to SSH from my main mac to any of the T3 instances running in DDEV on other machines on my LAN. Do do this, I'm using &lt;code&gt;ProxyJump&lt;/code&gt;, which is built-in to &lt;code&gt;ssh&lt;/code&gt;. Here's my cheatsheet, created by me with help from Google's free in-browser AI.&lt;/p&gt;&lt;h2&gt;Steps&lt;/h2&gt;&lt;p&gt;Generate a new Ed25519 SSH key pair on your main computer.&lt;/p&gt;&lt;pre&gt;&lt;code class="language-bash"&gt;ssh-keygen -t ed25519 -f ~/.ssh/&amp;lt;your-key&amp;gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;On the second computer:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;On macOS, go to &lt;strong&gt;System Settings &amp;gt; General &amp;gt; Sharing&lt;/strong&gt; and turn on &lt;strong&gt;Remote Login&lt;/strong&gt; (&lt;a class="external-link" href="https://support.apple.com/guide/mac-help/allow-a-remote-computer-to-access-your-mac-mchlp1066/mac" target="_blank" rel="noopener nofollow" aria-label="https://support.apple.com/guide/mac-help/allow-a-remote-computer-to-access-your-mac-mchlp1066/mac" data-tooltip-position="top"&gt;Apple Support Remote Login guide&lt;/a&gt;).&lt;/li&gt;&lt;li&gt;On Linux, install &lt;code&gt;openssh-server&lt;/code&gt; and enable the service with &lt;code&gt;sudo systemctl enable --now ssh&lt;/code&gt; (or &lt;code&gt;sshd&lt;/code&gt; on some distros; see the &lt;a class="external-link" href="https://ubuntu.com/server/docs/how-to/security/openssh-server/" target="_blank" rel="noopener nofollow" aria-label="https://ubuntu.com/server/docs/how-to/security/openssh-server/" data-tooltip-position="top"&gt;Ubuntu Server OpenSSH documentation&lt;/a&gt;).&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Send your single public key from your main computer (it will ask for that user's password once).&lt;/p&gt;&lt;pre&gt;&lt;code class="language-bash"&gt;ssh-copy-id -i ~/.ssh/&amp;lt;your-key&amp;gt;.pub &amp;lt;username-on-other-computer&amp;gt;@&amp;lt;ip-or-hostname-of-other-computer&amp;gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Add a host alias for the second computer in &lt;code&gt;~/.ssh/config&lt;/code&gt; on your main computer.&lt;/p&gt;&lt;pre&gt;&lt;code class="language-plaintext language-sshconfig"&gt;Host other-computer
+  HostName &amp;lt;ip-or-hostname-of-other-computer&amp;gt;
+  User &amp;lt;username-on-other-computer&amp;gt;
+  IdentityFile ~/.ssh/&amp;lt;your-key&amp;gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Install the &lt;a href="https://addons.ddev.com/addons/hanoii/ddev-sshd"&gt;&lt;code&gt;hanoii/ddev-sshd&lt;/code&gt;&lt;/a&gt; add-on inside the DDEV project folder on the second computer.&lt;/p&gt;&lt;pre&gt;&lt;code class="language-bash"&gt;ddev add-on get hanoii/ddev-sshd
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Copy only that newly added public key into &lt;code&gt;.ddev/homeadditions/.ssh/authorized_keys&lt;/code&gt; inside the project folder so it persists across container rebuilds.&lt;/p&gt;&lt;pre&gt;&lt;code class="language-bash"&gt;mkdir -p .ddev/homeadditions/.ssh
+tail -n 1 ~/.ssh/authorized_keys &amp;gt; .ddev/homeadditions/.ssh/authorized_keys
+chmod 700 .ddev/homeadditions/.ssh
+chmod 600 .ddev/homeadditions/.ssh/authorized_keys
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Restart the DDEV project and generate the second computer's SSH config for the container.&lt;/p&gt;&lt;pre&gt;&lt;code class="language-bash"&gt;ddev restart
+ddev sshd:config
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Create &lt;code&gt;.ddev/config.sshd-hook.yaml&lt;/code&gt; so the mapped SSH port updates after restarts.&lt;/p&gt;&lt;pre&gt;&lt;code class="language-bash"&gt;printf 'hooks:\n  post-start:\n    - exec-host: ddev sshd:config\n' &amp;gt; .ddev/config.sshd-hook.yaml
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;This does the same thing as adding this block to &lt;code&gt;.ddev/config.yaml&lt;/code&gt;.&lt;/p&gt;&lt;pre&gt;&lt;code class="language-plaintext language-yaml"&gt;hooks:
+  post-start:
+    - exec-host: ddev sshd:config
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Add a &lt;code&gt;ProxyJump&lt;/code&gt; host entry to &lt;code&gt;~/.ssh/config&lt;/code&gt; on your main computer to hop through &lt;code&gt;other-computer&lt;/code&gt; straight into the DDEV container.&lt;/p&gt;&lt;pre&gt;&lt;code class="language-plaintext language-sshconfig"&gt;Host otherComputerDdev
+  HostName &amp;lt;project&amp;gt;.ddev.site
+  ProxyJump other-computer
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+          &lt;/div&gt;
+  &lt;span class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span&gt;brooke&lt;/span&gt;&lt;/span&gt;
+&lt;span class="field field--name-created field--type-created field--label-hidden"&gt;&lt;time datetime="2026-12-27T09:04:14-08:00" title="Sunday, 27 December 2026 - 09:04" class="datetime"&gt;Sun, 27 Dec 2026 - 09:04&lt;/time&gt;
+&lt;/span&gt;
+
+  &lt;div class="field field--name-field-tags field--type-entity-reference field--label-above"&gt;
+    &lt;div class="field__label"&gt;Tags&lt;/div&gt;
+          &lt;div class="field__items"&gt;
+              &lt;div class="field__item"&gt;&lt;a href="https://brookemahoney.com/tags/drupal" hreflang="en"&gt;Drupal&lt;/a&gt;&lt;/div&gt;
+          &lt;div class="field__item"&gt;&lt;a href="https://brookemahoney.com/tags/ddev" hreflang="en"&gt;DDEV&lt;/a&gt;&lt;/div&gt;
+          &lt;div class="field__item"&gt;&lt;a href="https://brookemahoney.com/tags/ai" hreflang="en"&gt;AI&lt;/a&gt;&lt;/div&gt;
+              &lt;/div&gt;
+      &lt;/div&gt;
+</description>
+  <pubDate>Sun, 27 Dec 2026 17:04:14 +0000</pubDate>
+    <dc:creator>brooke</dc:creator>
+    <guid isPermaLink="false">192 at https://brookemahoney.com</guid>
+    </item>
+<item>
   <title>From Page to Dossier: AI Agents for On-Call Operations | Paul Stack, Swamp Club</title>
   <link>https://brookemahoney.com/recommended-reading/page-dossier-ai-agents-call-operations-paul-stack-swamp-club</link>
   <description>&lt;span class="field field--name-title field--type-string field--label-hidden"&gt;From Page to Dossier: AI Agents for On-Call Operations | Paul Stack, Swamp Club&lt;/span&gt;

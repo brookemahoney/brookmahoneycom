@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+<meta name="Generator" content="Drupal 11 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/themes/brooketheme2/favicon.ico" type="image/vnd.microsoft.icon" />
+<link rel="canonical" href="https://brookemahoney.com/blog/ssh-proxyjump-ddev-containers-over-lan-t3-code-swarms" />
+<link rel="shortlink" href="https://brookemahoney.com/node/192" />
+
+    <title>SSH ProxyJump to DDEV containers over LAN for T3 Code Swarms | Brooke Mahoney</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_C1k4Hd--3jJ_jcMckiCdAsdHcSPhzNER7G2SGFYrJMk.css?delta=0&amp;language=en&amp;theme=brooketheme2&amp;include=eJx9jksKgDAQQy9UP6j3kVaDVTsONONCT6-40o2LwMsji4SsusIiBE0VPOHC2whIP4Ffu-kIN2jGTVl8mk-4OE8x3bF-YfUu5bDTVH4GtCOhaOumczxokOfIBfXROug" />
+<link rel="stylesheet" media="all" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/base16/3024.min.css" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_vSh-M3d40DOIucFGk3imExLACj4g96V-yTd1a6R4m00.css?delta=2&amp;language=en&amp;theme=brooketheme2&amp;include=eJx9jksKgDAQQy9UP6j3kVaDVTsONONCT6-40o2LwMsji4SsusIiBE0VPOHC2whIP4Ffu-kIN2jGTVl8mk-4OE8x3bF-YfUu5bDTVH4GtCOhaOumczxokOfIBfXROug" />
+
+    
+  </head>
+  <body class="path-node page-node-type-blog-post">
+        <a href="#main-content" class="visually-hidden focusable skip-link">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    <div class="layout-container">
+
+  <header>
+      <div class="region region-header">
+    <div id="block-brooketheme2-site-branding" class="block block-system block-system-branding-block">
+  
+    
+          <div class="site-name">
+      <a href="/" rel="home">Brooke Mahoney</a>
+    </div>
+    </div>
+
+  </div>
+
+  </header>
+
+  
+  
+
+  
+
+  
+
+  
+
+  <main>
+    <a id="main-content" tabindex="-1"></a>
+    <div class="layout-content">
+        <div class="region region-content">
+    <div data-drupal-messages-fallback class="hidden"></div><div id="block-brooketheme2-page-title" class="block block-core block-page-title-block">
+  
+    
+      
+  <h1 class="page-title"><span class="field field--name-title field--type-string field--label-hidden">SSH ProxyJump to DDEV containers over LAN for T3 Code Swarms</span>
+</h1>
+
+
+  </div>
+<div id="block-brooketheme2-content" class="block block-system block-system-main-block">
+  
+    
+      
+<article class="node node--type-blog-post node--view-mode-full">
+
+  
+    
+
+  
+  <div class="node__content">
+    
+      <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__items">
+              <div class="field__item"><meta charset="utf-8"><p>I have old computers. I want to run <a href="https://ddev.com/">DDEV</a> on them with <a href="https://t3.codes/">T3 Code</a> running inside each instance. I want to be able to SSH from my main mac to any of the T3 instances running in DDEV on other machines on my LAN. Do do this, I'm using <code>ProxyJump</code>, which is built-in to <code>ssh</code>. Here's my cheatsheet, created by me with help from Google's free in-browser AI.</p><h2>Steps</h2><p>Generate a new Ed25519 SSH key pair on your main computer.</p><pre><code class="language-bash">ssh-keygen -t ed25519 -f ~/.ssh/&lt;your-key&gt;
+</code></pre><p>On the second computer:</p><ul><li>On macOS, go to <strong>System Settings &gt; General &gt; Sharing</strong> and turn on <strong>Remote Login</strong> (<a class="external-link" href="https://support.apple.com/guide/mac-help/allow-a-remote-computer-to-access-your-mac-mchlp1066/mac" target="_blank" rel="noopener nofollow" aria-label="https://support.apple.com/guide/mac-help/allow-a-remote-computer-to-access-your-mac-mchlp1066/mac" data-tooltip-position="top">Apple Support Remote Login guide</a>).</li><li>On Linux, install <code>openssh-server</code> and enable the service with <code>sudo systemctl enable --now ssh</code> (or <code>sshd</code> on some distros; see the <a class="external-link" href="https://ubuntu.com/server/docs/how-to/security/openssh-server/" target="_blank" rel="noopener nofollow" aria-label="https://ubuntu.com/server/docs/how-to/security/openssh-server/" data-tooltip-position="top">Ubuntu Server OpenSSH documentation</a>).</li></ul><p>Send your single public key from your main computer (it will ask for that user's password once).</p><pre><code class="language-bash">ssh-copy-id -i ~/.ssh/&lt;your-key&gt;.pub &lt;username-on-other-computer&gt;@&lt;ip-or-hostname-of-other-computer&gt;
+</code></pre><p>Add a host alias for the second computer in <code>~/.ssh/config</code> on your main computer.</p><pre><code class="language-plaintext language-sshconfig">Host other-computer
+  HostName &lt;ip-or-hostname-of-other-computer&gt;
+  User &lt;username-on-other-computer&gt;
+  IdentityFile ~/.ssh/&lt;your-key&gt;
+</code></pre><p>Install the <a href="https://addons.ddev.com/addons/hanoii/ddev-sshd"><code>hanoii/ddev-sshd</code></a> add-on inside the DDEV project folder on the second computer.</p><pre><code class="language-bash">ddev add-on get hanoii/ddev-sshd
+</code></pre><p>Copy only that newly added public key into <code>.ddev/homeadditions/.ssh/authorized_keys</code> inside the project folder so it persists across container rebuilds.</p><pre><code class="language-bash">mkdir -p .ddev/homeadditions/.ssh
+tail -n 1 ~/.ssh/authorized_keys &gt; .ddev/homeadditions/.ssh/authorized_keys
+chmod 700 .ddev/homeadditions/.ssh
+chmod 600 .ddev/homeadditions/.ssh/authorized_keys
+</code></pre><p>Restart the DDEV project and generate the second computer's SSH config for the container.</p><pre><code class="language-bash">ddev restart
+ddev sshd:config
+</code></pre><p>Create <code>.ddev/config.sshd-hook.yaml</code> so the mapped SSH port updates after restarts.</p><pre><code class="language-bash">printf 'hooks:\n  post-start:\n    - exec-host: ddev sshd:config\n' &gt; .ddev/config.sshd-hook.yaml
+</code></pre><p>This does the same thing as adding this block to <code>.ddev/config.yaml</code>.</p><pre><code class="language-plaintext language-yaml">hooks:
+  post-start:
+    - exec-host: ddev sshd:config
+</code></pre><p>Add a <code>ProxyJump</code> host entry to <code>~/.ssh/config</code> on your main computer to hop through <code>other-computer</code> straight into the DDEV container.</p><pre><code class="language-plaintext language-sshconfig">Host otherComputerDdev
+  HostName &lt;project&gt;.ddev.site
+  ProxyJump other-computer
+</code></pre></div>
+          </div>
+  
+  <div class="field field--name-field-tags field--type-entity-reference field--label-above">
+    <div class="field__label">Tags</div>
+          <div class="field__items">
+              <div class="field__item"><a href="/tags/drupal" hreflang="en">Drupal</a></div>
+          <div class="field__item"><a href="/tags/ddev" hreflang="en">DDEV</a></div>
+          <div class="field__item"><a href="/tags/ai" hreflang="en">AI</a></div>
+              </div>
+      </div>
+
+  </div>
+
+</article>
+
+  </div>
+
+  </div>
+
+    </div>
+    
+    
+  </main>
+
+      <footer>
+        <div class="region region-footer">
+    <nav aria-labelledby="block-brooketheme2-footer-menu" id="block-brooketheme2-footer" class="block block-menu navigation menu--footer">
+      
+  <h2 id="block-brooketheme2-footer-menu">Site Navigation</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/" data-drupal-link-system-path="&lt;front&gt;">Home</a>
+              </li>
+                <li class="menu-item">
+        <a href="/contact" data-drupal-link-system-path="node/137">Contact</a>
+              </li>
+                <li class="menu-item">
+        <a href="/blog" data-drupal-link-system-path="node/4">Blog</a>
+              </li>
+                <li class="menu-item">
+        <a href="/drupal-modules" data-drupal-link-system-path="node/170">Drupal Modules</a>
+              </li>
+                <li class="menu-item">
+        <a href="/recommended-reading" data-drupal-link-system-path="node/177">Recommended Reading</a>
+              </li>
+                <li class="menu-item">
+        <a href="/resume" data-drupal-link-system-path="node/149">Resume</a>
+              </li>
+                <li class="menu-item">
+        <a href="/content/wisdom-happiness" data-drupal-link-system-path="node/183">Wisdom Of Happiness</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+  </div>
+
+    </footer>
+  
+</div>
+  </div>
+
+    
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/192","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"button_data":{"copy_enable":true,"copy_bg_transparent":false,"copy_bg_color":"#661eaa","copy_txt_color":"#ffffff","copy_btn_text":"Copy","success_bg_transparent":true,"success_bg_color":"#4243b1","success_txt_color":"#4caf50","copy_success_text":"Copied"},"user":{"uid":0,"permissionsHash":"2cfcdc45117054f2578ef0f31781981156300e7511e12a3596143f48b7a7dc3c"}}</script>
+<script src="/core/assets/vendor/jquery/jquery.min.js?v=4.0.0"></script>
+<script src="/sites/default/files/js/js_6N_LPgVDd9eHLAEAlRnLtCWmrMofVm5lzPaDKOICkc4.js?scope=footer&amp;delta=1&amp;language=en&amp;theme=brooketheme2&amp;include=eJzLyEzPyAHikvisYv0MJI5ecmlxSX4uANPEDOE"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.8/clipboard.min.js"></script>
+<script src="/sites/default/files/js/js_KVWI1w2JgFwP2j5f3KcdiDsMqcv4RrfhXlnzcY5lGu4.js?scope=footer&amp;delta=4&amp;language=en&amp;theme=brooketheme2&amp;include=eJzLyEzPyAHikvisYv0MJI5ecmlxSX4uANPEDOE"></script>
+
+  </body>
+</html>
