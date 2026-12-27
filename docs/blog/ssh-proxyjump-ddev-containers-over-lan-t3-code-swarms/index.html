@@ -80,19 +80,23 @@
   HostName &lt;ip-or-hostname-of-other-computer&gt;
   User &lt;username-on-other-computer&gt;
   IdentityFile ~/.ssh/&lt;your-key&gt;
+</code></pre><p>Copy over the public key from the first computer to the second one.</p><pre><code class="language-bash">scp ~/.ssh/&lt;your-key&gt;.pub other-computer:~/.ssh/&lt;your-key&gt;.pub
 </code></pre><p>Install the <a href="https://addons.ddev.com/addons/hanoii/ddev-sshd"><code>hanoii/ddev-sshd</code></a> add-on inside the DDEV project folder on the second computer.</p><pre><code class="language-bash">ddev add-on get hanoii/ddev-sshd
-</code></pre><p>Copy only that newly added public key into <code>.ddev/homeadditions/.ssh/authorized_keys</code> inside the project folder so it persists across container rebuilds.</p><pre><code class="language-bash">mkdir -p .ddev/homeadditions/.ssh
-tail -n 1 ~/.ssh/authorized_keys &gt; .ddev/homeadditions/.ssh/authorized_keys
+</code></pre><p>Copy that newly added public key into <code>.ddev/homeadditions/.ssh/authorized_keys</code> inside the project folder so it persists across container rebuilds.</p><pre><code class="language-bash">mkdir -p .ddev/homeadditions/.ssh
+cp ~/.ssh/&lt;your-key&gt;.pub .ddev/homeadditions/.ssh/authorized_keys
 chmod 700 .ddev/homeadditions/.ssh
 chmod 600 .ddev/homeadditions/.ssh/authorized_keys
 </code></pre><p>Restart the DDEV project and generate the second computer's SSH config for the container.</p><pre><code class="language-bash">ddev restart
 ddev sshd:config
-</code></pre><p>Create <code>.ddev/config.sshd-hook.yaml</code> so the mapped SSH port updates after restarts.</p><pre><code class="language-bash">printf 'hooks:\n  post-start:\n    - exec-host: ddev sshd:config\n' &gt; .ddev/config.sshd-hook.yaml
+</code></pre><p>Make note of the port that <code>ddev sshd:config</code> outputs.</p><p>Create <code>.ddev/config.sshd-hook.yaml</code> so the mapped SSH port updates after restarts.</p><pre><code class="language-bash">printf 'hooks:\n  post-start:\n    - exec-host: ddev sshd:config\n' &gt; .ddev/config.sshd-hook.yaml
 </code></pre><p>This does the same thing as adding this block to <code>.ddev/config.yaml</code>.</p><pre><code class="language-plaintext language-yaml">hooks:
   post-start:
     - exec-host: ddev sshd:config
-</code></pre><p>Add a <code>ProxyJump</code> host entry to <code>~/.ssh/config</code> on your main computer to hop through <code>other-computer</code> straight into the DDEV container.</p><pre><code class="language-plaintext language-sshconfig">Host otherComputerDdev
-  HostName &lt;project&gt;.ddev.site
+</code></pre><p>Add a <code>ProxyJump</code> host entry to <code>~/.ssh/config</code> on your main computer to hop through <code>other-computer</code> straight into the DDEV container.</p><pre><code class="language-plaintext language-sshconfig">Host other-computer-ddev
+  HostName 127.0.0.1
+  Port &lt;ddev sshd:config port&gt;
+  User &lt;username-on-other-computer&gt;
+  IdentityFile ~/.ssh/&lt;your-key&gt;
   ProxyJump other-computer
 </code></pre></div>
           </div>
