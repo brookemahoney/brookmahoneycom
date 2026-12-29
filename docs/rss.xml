@@ -207,32 +207,27 @@ ddev sshd:config
     <guid isPermaLink="false">183 at https://brookemahoney.com</guid>
     </item>
 <item>
-  <title>When Is Each Part Happy?</title>
-  <link>https://brookemahoney.com/content/when-each-part-happy</link>
-  <description>&lt;span class="field field--name-title field--type-string field--label-hidden"&gt;When Is Each Part Happy?&lt;/span&gt;
+  <title>Matt Pocock's Wayfinder Skill Notes</title>
+  <link>https://brookemahoney.com/blog/matt-pococks-wayfinder-skill-notes</link>
+  <description>&lt;span class="field field--name-title field--type-string field--label-hidden"&gt;Matt Pocock's Wayfinder Skill Notes&lt;/span&gt;
 
       &lt;div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__items"&gt;
-              &lt;div class="field__item"&gt;&lt;h2&gt;Denna&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;(Constructive change) I feel happy when some destructive pattern is changed into a constructive one; because it hurts to know that people are suffering because of what other human beings are doing.&lt;/li&gt;&lt;li&gt;When things are quiet&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Ava&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;I feel happy when I'm moving around, but I don't have to be moving around&lt;/li&gt;&lt;li&gt;Playing fast physical games, like mountain biking and dirt biking and, I don't know, stuff like that.&lt;/li&gt;&lt;li&gt;Feeling a connection with other people.&lt;ul&gt;&lt;li&gt;Sometimes I feel sad because I find it very difficult to connect with anyone.&lt;/li&gt;&lt;li&gt;Sometimes I feel like there really isn't even one person who really deeply understands me.&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Jadie&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;I feel happy when there are things that are soft, not sharp.&lt;/li&gt;&lt;li&gt;Happy bright colors&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Cara&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;I feel at least ok when I have time to think&lt;/li&gt;&lt;li&gt;When Denna talked about, what I call positive change, that resonated with me.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Sara&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;I never thought about what makes me happy before&lt;/li&gt;&lt;li&gt;I feel happy when things are quiet&lt;/li&gt;&lt;li&gt;I feel happy doing little precise things with my hands and eyes or visualizing&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Cole&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Luna&lt;ul&gt;&lt;li&gt;The way he is, that is a good way&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li&gt;I don't usually think about what makes me happy, I just think about what I have to do. Maybe I need to change that so my body feels better; negative emotions eat away at the immune system, some scientists say.&lt;/li&gt;&lt;li&gt;Sometimes, the sadness overwhelms me to the point where I don't even think about anything happy.&lt;/li&gt;&lt;li&gt;I should remember to focus on the solution, not the problem.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Janet&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;I just focus on what needs fixing, but like Cole, I ought to think about the things that make me happy more often.&lt;/li&gt;&lt;li&gt;Coffee!&lt;/li&gt;&lt;li&gt;When all our parts love each other and we are all there with each other&lt;ul&gt;&lt;li&gt;I trust us&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Nicole&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;"I don't know Brooke, I don't think I ever think about that either; survival mode."&lt;/li&gt;&lt;li&gt;I am happy, for starters, if I can exist in peace, and if I can know that others also are existing in peace.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Rose&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;All the usual stuff makes me happy.&lt;/li&gt;&lt;li&gt;I just like being here too, like Janet was talking about, you know, because of our parts.&lt;/li&gt;&lt;li&gt;Do some Drupal work and get some money to do some bigger stuff, more stuff, maybe some fun stuff.&lt;/li&gt;&lt;li&gt;Using our imagination makes us happy. We can visualize just about anything; we should do that more often.&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+              &lt;div class="field__item"&gt;&lt;h2&gt;Wayfinder Workflow&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Use &lt;code&gt;/wayfinder &amp;lt;prompt&amp;gt;&lt;/code&gt; to create a map with decision issues.&lt;/li&gt;&lt;li&gt;Wayfinder will ask you choose a destination: a buildable spec or an actual product.&lt;/li&gt;&lt;li&gt;After wayfinder has made the initial map, work through issues one at a time using &lt;code&gt;/wayfinder &amp;lt;ticket number&amp;gt;&lt;/code&gt; until all decisions are made. Sometimes new issues will be created while working on other issues.&lt;/li&gt;&lt;li&gt;Wayfinder will utilize other skills, such as /grill-with-docs, /prototype, and /research.&lt;ul&gt;&lt;li&gt;The map specifies when each of those other skills are to be used&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li&gt;The map also includes a list of 4 types of decision tickets:&lt;ul&gt;&lt;li&gt;research&lt;/li&gt;&lt;li&gt;prototype&lt;/li&gt;&lt;li&gt;grilling&lt;/li&gt;&lt;li&gt;task (things the agent can't quite do itself)&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li&gt;Once the map is made, then you can use &lt;code&gt;/to-spec&lt;/code&gt; to turn the map into a spec.&lt;/li&gt;&lt;li&gt;Then use &lt;code&gt;/to-tickets&lt;/code&gt; to create implementation tickets from the spec.&lt;/li&gt;&lt;li&gt;Use &lt;code&gt;/implement&lt;/code&gt; to implement one ticket at at time&lt;/li&gt;&lt;li&gt;Use &lt;code&gt;/implement-spec&lt;/code&gt; to have agents implement the whole spec AFK&lt;/li&gt;&lt;li&gt;Use &lt;code&gt;/code-review&lt;/code&gt; afterward&lt;/li&gt;&lt;li&gt;Use &lt;code&gt;/retro&lt;/code&gt; afterward to have the agent document what could have went better in the session.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Other mattpocock/skills that are helpful&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;/handoff: Compact the current conversation into a handoff document so another agent can continue the work.&lt;/li&gt;&lt;li&gt;/teach: Teach the user a new skill or concept over multiple sessions, using the current directory as a stateful teaching workspace.&lt;/li&gt;&lt;li&gt;/wait-what: Fire this the moment a message doesn't land.&lt;/li&gt;&lt;li&gt;/to-questionnaire: Turn a decision you can't answer alone into a Markdown questionnaire for the one person who can, filled in async, or together over a meeting. It grills you about the send (who it's for, what you need back), not the subject.&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
           &lt;/div&gt;
   &lt;span class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span&gt;brooke&lt;/span&gt;&lt;/span&gt;
-&lt;span class="field field--name-created field--type-created field--label-hidden"&gt;&lt;time datetime="2026-11-02T16:29:47-08:00" title="Monday, 2 November 2026 - 16:29" class="datetime"&gt;Mon, 2 Nov 2026 - 16:29&lt;/time&gt;
+&lt;span class="field field--name-created field--type-created field--label-hidden"&gt;&lt;time datetime="2026-11-02T12:01:53-08:00" title="Monday, 2 November 2026 - 12:01" class="datetime"&gt;Mon, 2 Nov 2026 - 12:01&lt;/time&gt;
 &lt;/span&gt;
 
-      &lt;div class="field field--name-field-content-reference field--type-entity-reference field--label-hidden field__items"&gt;
-              &lt;div class="field__item"&gt;&lt;a href="https://brookemahoney.com/parts/denna" hreflang="en"&gt;Denna&lt;/a&gt;&lt;/div&gt;
-              &lt;div class="field__item"&gt;&lt;a href="https://brookemahoney.com/parts/ava" hreflang="en"&gt;Ava&lt;/a&gt;&lt;/div&gt;
-              &lt;div class="field__item"&gt;&lt;a href="https://brookemahoney.com/parts/jadie" hreflang="en"&gt;Jadie&lt;/a&gt;&lt;/div&gt;
-              &lt;div class="field__item"&gt;&lt;a href="https://brookemahoney.com/parts/cara" hreflang="en"&gt;Cara&lt;/a&gt;&lt;/div&gt;
-              &lt;div class="field__item"&gt;&lt;a href="https://brookemahoney.com/parts/sara" hreflang="en"&gt;Sara&lt;/a&gt;&lt;/div&gt;
-              &lt;div class="field__item"&gt;&lt;a href="https://brookemahoney.com/parts/cole" hreflang="en"&gt;Cole&lt;/a&gt;&lt;/div&gt;
-              &lt;div class="field__item"&gt;&lt;a href="https://brookemahoney.com/parts/janet" hreflang="en"&gt;Janet&lt;/a&gt;&lt;/div&gt;
-              &lt;div class="field__item"&gt;&lt;a href="https://brookemahoney.com/parts/nicole" hreflang="en"&gt;Nicole&lt;/a&gt;&lt;/div&gt;
-              &lt;div class="field__item"&gt;&lt;a href="https://brookemahoney.com/parts/rose" hreflang="en"&gt;Rose&lt;/a&gt;&lt;/div&gt;
-          &lt;/div&gt;
-  </description>
-  <pubDate>Tue, 03 Nov 2026 00:29:47 +0000</pubDate>
+  &lt;div class="field field--name-field-tags field--type-entity-reference field--label-above"&gt;
+    &lt;div class="field__label"&gt;Tags&lt;/div&gt;
+          &lt;div class="field__items"&gt;
+              &lt;div class="field__item"&gt;&lt;a href="https://brookemahoney.com/tags/ai" hreflang="en"&gt;AI&lt;/a&gt;&lt;/div&gt;
+              &lt;/div&gt;
+      &lt;/div&gt;
+</description>
+  <pubDate>Mon, 02 Nov 2026 20:01:53 +0000</pubDate>
     <dc:creator>brooke</dc:creator>
-    <guid isPermaLink="false">182 at https://brookemahoney.com</guid>
+    <guid isPermaLink="false">181 at https://brookemahoney.com</guid>
     </item>
 
   </channel>
