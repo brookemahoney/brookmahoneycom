@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+<meta name="Generator" content="Drupal 11 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/themes/brooketheme2/favicon.ico" type="image/vnd.microsoft.icon" />
+<link rel="canonical" href="https://brookemahoney.com/blog/drupal-agent-sandbox-architecture-planning-summary" />
+<link rel="shortlink" href="https://brookemahoney.com/node/193" />
+
+    <title>Drupal Agent Sandbox Architecture Planning Summary | Brooke Mahoney</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_C1k4Hd--3jJ_jcMckiCdAsdHcSPhzNER7G2SGFYrJMk.css?delta=0&amp;language=en&amp;theme=brooketheme2&amp;include=eJx9TksKwjAUvFBipXofSeLYpOb1QeYJ1tM3uGo3XQzMFyY21TcsQzAOMRAu7p2kT3iiIlnRxb_K95gLyDCBR3fpK5e0obMmoZYfXC5Trh32mDnsxSV9aConBdpa4W_X8e640iD_oxsOFEcM" />
+<link rel="stylesheet" media="all" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/base16/3024.min.css" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_8_kKCODhM6T1mvYeJLARMcG3y1OBVFQejLBEBRmdaP0.css?delta=2&amp;language=en&amp;theme=brooketheme2&amp;include=eJx9TksKwjAUvFBipXofSeLYpOb1QeYJ1tM3uGo3XQzMFyY21TcsQzAOMRAu7p2kT3iiIlnRxb_K95gLyDCBR3fpK5e0obMmoZYfXC5Trh32mDnsxSV9aConBdpa4W_X8e640iD_oxsOFEcM" />
+
+    
+  </head>
+  <body class="path-node page-node-type-blog-post">
+        <a href="#main-content" class="visually-hidden focusable skip-link">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    <div class="layout-container">
+
+  <header>
+      <div class="region region-header">
+    <div id="block-brooketheme2-site-branding" class="block block-system block-system-branding-block">
+  
+    
+          <div class="site-name">
+      <a href="/" rel="home">Brooke Mahoney</a>
+    </div>
+    </div>
+
+  </div>
+
+  </header>
+
+  
+  
+
+  
+
+  
+
+  
+
+  <main>
+    <a id="main-content" tabindex="-1"></a>
+    <div class="layout-content">
+        <div class="region region-content">
+    <div data-drupal-messages-fallback class="hidden"></div><div id="block-brooketheme2-page-title" class="block block-core block-page-title-block">
+  
+    
+      
+  <h1 class="page-title"><span class="field field--name-title field--type-string field--label-hidden">Drupal Agent Sandbox Architecture Planning Summary</span>
+</h1>
+
+
+  </div>
+<div id="block-brooketheme2-content" class="block block-system block-system-main-block">
+  
+    
+      
+<article class="node node--type-blog-post node--view-mode-full">
+
+  
+    
+
+  
+  <div class="node__content">
+    
+      <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__items">
+              <div class="field__item"><h2>The idea</h2><p>Well, I had this idea. It's probably similar to ideas other people have been working on. And today I have a little more clarity on how I might do this. Anyway, here's something I'm working on which will allow me to do work on Drupal modules with agents in sort of this Kubernetes fleet fashion. For now, all this will be running on machines on my LAN.</p><h3>Help from Google</h3><p>I used Google's free browser AI tools to help me plan. So the wording below will reflect that. That's really nice just to be able to use Google's AI feature in the browser to talk about technology, it's handy that it is able to quickly go look up fresh news and just keeps getting better and better. Anyway, that was a little bit of tangent about Google, but gotta give credit where credit's due.</p><h2>Goal</h2><p>Run isolated, agent-driven Drupal environments at scale where autonomous LLM agents can build prototypes, install tools, run Drupal GitLab CI-style tests, and be previewed directly in the browser on macOS without touching the host OS, SSH keys, or personal accounts.</p><h2>Host &amp; Outer Boundary</h2><ul><li><strong>Primary machine (current focus):</strong> MacBook Pro with Apple M3 Pro (18 GB RAM).<ul><li>macOS runs only the browser and T3 Code in client mode.</li><li>Regular DDEV remains available on macOS for everyday work.</li></ul></li><li><strong>Secondary machine (later expansion):</strong> Intel Mac running macOS 15 (16 GB RAM, x86_64) intended as a steadier always-on box later; custom images will need multi-arch builds (<code>arm64</code> and <code>amd64</code>) once both Macs run workloads.</li><li><strong>Outer boundary runtime:</strong> One disposable Debian Linux VM managed by OrbStack.<ul><li>Configurable RAM passed at startup (light allocation during daytime work, larger allocation overnight, or shut down when unused).</li><li>Houses the T3 Code server with full freedom inside the boundary and open internet access, isolated from macOS host files and credentials.</li><li>Runs Minikube to orchestrate inner site boundaries.</li><li>Holds a local bare Git mirror and shared Composer cache so repeated site spin-ups avoid re-downloading packages and repos.</li></ul></li></ul><h2>Inner Site Boundaries (Per Drupal Environment)</h2><ul><li><strong>Naming:</strong> Auto-generated short suggested name by default, with the option to accept or override with a custom name.</li><li><strong>Base OS &amp; images:</strong> Stripped-down, Debian-based pre-built images tagged by PHP version (defaulting to the latest stable PHP for Drupal 11 and Drupal 12) so agents can run <code>apt install</code> for any runtime or tool (such as Python, Go, or Rust).</li><li><strong>Test tooling:</strong> PHPUnit and Drupal GitLab CI-aligned test tools pre-installed in the base image.</li><li><strong>Code provisioning:</strong> Fresh Git clone into each boundary from the outer Debian VM's local bare Git mirror, paired with the shared Composer cache so every agent has an isolated working tree.</li><li><strong>Database:</strong> MariaDB only for now (no PostgreSQL, SQLite, Elasticsearch, or Solr).</li><li><strong>Initial site state:</strong> Fresh Drupal install by default (suited for testing <code>dev</code> core and <code>dev</code> module branches); module selection stays outside the base template.</li><li><strong>Routing &amp; TLS:</strong> Local HTTPS via a single local certificate authority trusted once on macOS, issuing certificates for each Drupal site boundary.</li><li><strong>Networking:</strong> Open internal cluster networking between boundaries inside Minikube for now.</li><li><strong>Resource limits:</strong> Hard CPU and RAM cap per boundary (<code>ResourceQuota</code> per namespace).</li><li><strong>Logging:</strong> Container stdout/stderr (<code>kubectl logs</code>) for PHP and web server errors; Drupal's own logging follows whatever the chosen install profile or recipe enables (such as <code>dblog</code> on Standard, queryable via <code>drush ws</code> and <code>/admin/reports/dblog</code>), with no custom <code>syslog</code>-to-<code>stderr</code> forwarding.</li></ul><h2>Lifecycle, Inspection &amp; Cleanup</h2><ul><li><strong>Persistence:</strong> No idle auto-clean; boundaries stay running until explicitly deleted by the user or an agent.</li><li><strong>Status inspection:</strong> Simple terminal command to list running boundaries (no in-cluster web dashboard for now).</li><li><strong>Deletion:</strong> Complete wipe of the boundary along with its MariaDB database and files.</li></ul><h2>Starter Drupal Profiles</h2><ol><li><code>core</code> — Drupal core testing and patches.</li><li><code>cms</code> — Drupal CMS experimentation.</li><li><code>easy-breadcrumb</code> — Module maintenance for <code>easy_breadcrumb</code>.</li></ol><h2>Deferred Optional Toggles</h2><ul><li>Dedicated per-boundary Mailpit instance (off by default since email work is rare; when enabled on a boundary, provides an isolated inbox, API access for agents inside that boundary, and its own HTTPS URL for browser inspection).</li><li>Headless browser (Selenium/Chrome) for FunctionalJavaScript and Nightwatch tests (skipped initially to save roughly 0.5–1 GB RAM per boundary).</li><li>Minimal saved database snapshots for faster repeat installs.</li><li>In-cluster web dashboard UI.</li><li><code>NetworkPolicy</code> isolation between inner boundaries.</li><li>Multi-machine scheduling across the M3 Pro and Intel Mac (for example, moving from Minikube to <code>k3s</code>).</li></ul></div>
+          </div>
+  
+  <div class="field field--name-field-tags field--type-entity-reference field--label-above">
+    <div class="field__label">Tags</div>
+          <div class="field__items">
+              <div class="field__item"><a href="/tags/drupal" hreflang="en">Drupal</a></div>
+          <div class="field__item"><a href="/tags/ai" hreflang="en">AI</a></div>
+          <div class="field__item"><a href="/tags/kubernetes" hreflang="en">Kubernetes</a></div>
+              </div>
+      </div>
+
+  </div>
+
+</article>
+
+  </div>
+
+  </div>
+
+    </div>
+    
+    
+  </main>
+
+      <footer>
+        <div class="region region-footer">
+    <nav aria-labelledby="block-brooketheme2-footer-menu" id="block-brooketheme2-footer" class="block block-menu navigation menu--footer">
+      
+  <h2 id="block-brooketheme2-footer-menu">Site Navigation</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/" data-drupal-link-system-path="&lt;front&gt;">Home</a>
+              </li>
+                <li class="menu-item">
+        <a href="/contact" data-drupal-link-system-path="node/137">Contact</a>
+              </li>
+                <li class="menu-item">
+        <a href="/blog" data-drupal-link-system-path="node/4">Blog</a>
+              </li>
+                <li class="menu-item">
+        <a href="/drupal-modules" data-drupal-link-system-path="node/170">Drupal Modules</a>
+              </li>
+                <li class="menu-item">
+        <a href="/recommended-reading" data-drupal-link-system-path="node/177">Recommended Reading</a>
+              </li>
+                <li class="menu-item">
+        <a href="/resume" data-drupal-link-system-path="node/149">Resume</a>
+              </li>
+                <li class="menu-item">
+        <a href="/content/wisdom-happiness" data-drupal-link-system-path="node/183">Wisdom Of Happiness</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+  </div>
+
+    </footer>
+  
+</div>
+  </div>
+
+    
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/193","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"button_data":{"copy_enable":true,"copy_bg_transparent":false,"copy_bg_color":"#661eaa","copy_txt_color":"#ffffff","copy_btn_text":"Copy","success_bg_transparent":true,"success_bg_color":"#4243b1","success_txt_color":"#4caf50","copy_success_text":"Copied"},"user":{"uid":0,"permissionsHash":"2cfcdc45117054f2578ef0f31781981156300e7511e12a3596143f48b7a7dc3c"}}</script>
+<script src="/core/assets/vendor/jquery/jquery.min.js?v=4.0.0"></script>
+<script src="/sites/default/files/js/js_ii-yGCxXIeUmYc5WjmBpdQsuZVZ_HC8Uf4DsUvFlOi4.js?scope=footer&amp;delta=1&amp;language=en&amp;theme=brooketheme2&amp;include=eJxLKsrPz04tyUjNTTXST85PSdUtTs1JTS7JzM_TTcus0MnITM_IAeKS-KxifWSOXnJpcUl-LgAlbRkF"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.8/clipboard.min.js"></script>
+<script src="/sites/default/files/js/js_KVWI1w2JgFwP2j5f3KcdiDsMqcv4RrfhXlnzcY5lGu4.js?scope=footer&amp;delta=4&amp;language=en&amp;theme=brooketheme2&amp;include=eJxLKsrPz04tyUjNTTXST85PSdUtTs1JTS7JzM_TTcus0MnITM_IAeKS-KxifWSOXnJpcUl-LgAlbRkF"></script>
+
+  </body>
+</html>
