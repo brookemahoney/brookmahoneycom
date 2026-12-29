@@ -113,3 +113,10 @@ user:
     component:
       css/components/user.css:
         weight: -10
+code-selection-fix:
+  version: VERSION
+  js:
+    js/code-selection-fix.js: {}
+  css:
+    component:
+      css/components/code-selection-fix.css: {}

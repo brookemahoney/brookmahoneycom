@@ -1,0 +1,44 @@
+/**
+ * @file
+ * Styles supporting code-selection-fix.js:
+ *   - Ensure code blocks remain selectable (user-select: text).
+ *   - The container itself is not a "copy everything" target (cursor: default).
+ *   - Keep the copy button visible on hover AND keyboard focus.
+ */
+
+/* Code blocks must stay selectable so readers can copy individual words/lines.
+   Hovering over code shows the text-selection (I-beam) cursor, not a pointer. */
+pre,
+code {
+  user-select: text;
+  cursor: text;
+}
+
+/* The container wraps the code; make the I-beam explicit there too. */
+.code-container {
+  cursor: text;
+}
+
+/* Keep a hand cursor on the clickable copy button (it should not inherit
+   the text cursor from the container). */
+.code-container .copy-btn,
+.code-container button.copy-btn {
+  cursor: pointer;
+}
+
+/* Ensure the copy button is reachable via keyboard as well as hover. */
+.code-container:focus-within .copy-btn,
+.code-container .copy-btn:focus-visible {
+  opacity: 1 !important;
+}
+
+/* Keep a clear hover state on the button itself. */
+.code-container .copy-btn:hover,
+.code-container .copy-btn:focus {
+  opacity: 1;
+}
+
+/* Preserve the contrib "Copied!" message styling hook. */
+.code-container .copy-message {
+  opacity: 1;
+}

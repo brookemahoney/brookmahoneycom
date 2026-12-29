@@ -5,6 +5,7 @@ version: 1.0.0
 libraries:
   - brooketheme2/base
   - brooketheme2/messages
+  - brooketheme2/code-selection-fix
   - core/normalize
 libraries-extend:
   user/drupal.user:
